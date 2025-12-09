@@ -2,8 +2,11 @@ package com.example.lesson4.service;
 
 import com.example.lesson4.dto.BookCreateDto;
 import com.example.lesson4.dto.BookResponseDto;
+import com.example.lesson4.exception.BookNotFoundException;
+import com.example.lesson4.exception.IsbnAlreadyExistsException;
 import com.example.lesson4.model.Book;
 import com.example.lesson4.repository.BookRepository;
+import jakarta.validation.Valid;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -27,19 +30,23 @@ public class BookService  {
         return repository.getBookById((id));
     }
 
-    public BookResponseDto createBook(Book departmentRequest) {
+    public BookResponseDto createBook(@Valid BookCreateDto book1) {
+        repository.findBookByTitle(book1.getTitle()).ifPresent(book -> new IsbnAlreadyExistsException("Isbn already exists"));
 
         Book book = new Book();
-        book.setTitle(departmentRequest.getTitle());
-        book.setAuthor(departmentRequest.getAuthor());
-        book.setIsbn(departmentRequest.getIsbn());
-        book.setPublishedYear(departmentRequest.getPublishedYear());
+        book.setTitle(book1.getTitle());
+        book.setAuthor(book1.getAuthor());
+        book.setIsbn(book1.getIsbn());
+        book.setPublishedYear(book1.getPublishedYear());
 
         BookResponseDto bookResponseDto = new BookResponseDto();
+
         bookResponseDto.setId(book.getId());
         bookResponseDto.setAuthor(book.getAuthor());
         bookResponseDto.setTitle(book.getTitle());
-        bookResponseDto.setIsbn(departmentRequest.getIsbn());
+        bookResponseDto.setIsbn(book.getIsbn());
+        bookResponseDto.setPublishedYear(book.getPublishedYear());
+
         return bookResponseDto;
     }
 
@@ -48,7 +55,19 @@ public class BookService  {
     }
 
     public BookResponseDto updateBook(Long id, BookCreateDto bookCreateDto) {
-        return null;
+        Book book = repository.findById(id).orElseThrow(() -> new BookNotFoundException("Book Not Found"));
+
+        book.setTitle(bookCreateDto.getTitle());
+        book.setAuthor(bookCreateDto.getAuthor());
+        book.setIsbn(bookCreateDto.getIsbn());
+        book.setPublishedYear(bookCreateDto.getPublishedYear());
+        BookResponseDto bookResponseDto = new BookResponseDto();
+        bookResponseDto.setId(book.getId());
+        bookResponseDto.setAuthor(book.getAuthor());
+        bookResponseDto.setTitle(book.getTitle());
+        bookResponseDto.setIsbn(book.getIsbn());
+        bookResponseDto.setPublishedYear(book.getPublishedYear());
+        return bookResponseDto;
     }
 
 

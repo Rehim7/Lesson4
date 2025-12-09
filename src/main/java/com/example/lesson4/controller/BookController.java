@@ -10,6 +10,8 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController
 @RequestMapping("/book")
 @RequiredArgsConstructor
@@ -17,8 +19,8 @@ public class BookController {
     private final BookService bookService;
 
     @GetMapping("/allBooks")
-    public BookResponseDto getAllBooks(@Valid Long id) {
-        return (BookResponseDto) bookService.getAllBook();
+    public List<Book> getAllBooks() {
+        return  bookService.getAllBook();
     }
     @GetMapping("/getBook/{id}")
     public BookCreateDto getBookById(@Valid @PathVariable Long id) {
@@ -27,7 +29,7 @@ public class BookController {
 
     @PostMapping("/createBook")
     @ResponseStatus(HttpStatus.CREATED)
-    public BookCreateDto createBook(@Valid @RequestBody Book book) {
+    public BookResponseDto createBook( @RequestBody BookCreateDto book) {
         return bookService.createBook(book);
     }
 
