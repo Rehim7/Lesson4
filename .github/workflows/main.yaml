@@ -1,4 +1,4 @@
-name: workflow.yml
+name: Lesson4 CI/CD
 on:
   push:
     branches : ["master"]
