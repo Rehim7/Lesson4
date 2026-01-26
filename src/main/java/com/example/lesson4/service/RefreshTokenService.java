@@ -28,7 +28,7 @@ public class RefreshTokenService {
         refreshTokenRepository.findByUser(user).ifPresent(refreshTokenRepository::delete);
 
         RefreshToken refreshToken = RefreshToken.builder()
-                .user(user)
+                .user(user  )
                 .token(UUID.randomUUID().toString())
                 .expiryDate(Instant.now().plusMillis(refreshExpiration))
                 .build();

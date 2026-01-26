@@ -5,6 +5,21 @@ spring:
   application:
     name: bookservice
 
+  # --- Redis Konfiqurasiyası Başlanğıcı ---
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      timeout: 5000ms
+
+    cache:
+      type: redis
+      # TTL-i saniyə olaraq xüsusi parametrdə saxlayırıq
+      ttl-seconds: 60
+      #ttl-minutes: 1
+      #ttl: 7d
+
+
   datasource:
     url: jdbc:postgresql://localhost:5432/postgres
     username: postgres

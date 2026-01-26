@@ -39,9 +39,7 @@ public class SecurityConfig {
                                 "/swagger-ui/**",
                                 "/swagger-resources/**",
                                 "/webjars/**"
-
                         ).permitAll()
-                        // Bütün "/book/" ilə başlayan yollara icazə verir
                         .requestMatchers("/book/**").permitAll()
                         .anyRequest().authenticated()
                 )

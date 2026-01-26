@@ -6,6 +6,7 @@ import com.example.lesson4.model.Book;
 import com.example.lesson4.service.BookService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -17,6 +18,7 @@ import java.util.List;
 @RequiredArgsConstructor
 public class BookController {
     private final BookService bookService;
+
 
     @GetMapping("/allBooks")
     public List<Book> getAllBooks() {
@@ -45,5 +47,8 @@ public class BookController {
         return new ResponseEntity<>(bookResponseDto, HttpStatus.OK);
     }
 
-
+    @DeleteMapping("/cache")
+    public  void deleteAllBooks() {
+        bookService.cacheEvict();
+    }
 }

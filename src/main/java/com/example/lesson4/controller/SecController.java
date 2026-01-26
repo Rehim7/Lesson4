@@ -44,7 +44,7 @@ public class SecController {
                 .name(request.getName())
                 .email(request.getEmail())
                 .password(passwordEncoder.encode(request.getPassword()))
-                .role(Role.ADMIN )
+                .role(Role.ADMIN)
                 .build();
         userRepository.save(user);
 
